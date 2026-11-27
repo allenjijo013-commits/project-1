@@ -1,0 +1,116 @@
+#include <stdio.h>
+#include <string.h>
+
+
+#define MAX_ITEMS 50
+
+
+struct Rental Item
+  {
+     char name[50];
+     float rent Per Day;
+     char status[15];
+     char customer[50];
+   };
+
+
+int main()
+  {
+        struct Rental Item items[MAX_ITEMS];
+        int count = 0;
+        int choice;
+        int sno;
+        int i;
+
+ while (1) {
+       printf("\n--- RENTAL SHOP TRACKER ---\n");
+       printf("1. Add New Item\n");
+       printf("2. Rent Out an Item\n");
+       printf("3. View All Items\n");
+       printf("4. Exit\n");
+
+       printf("Enter your choice: ");
+       scanf("%d", &choice);
+
+     if (choice == 1)
+        {
+
+      if (count >= MAX_ITEMS)
+        {
+             printf("Inventory is full!\n");
+        }
+      else
+        {
+          printf("Enter item name: ");
+          scanf(" %[^\n]", items[count].name);
+
+          printf("Enter rent per day: ");
+          scanf("%f", &items[count].rent Per Day);
+
+          strcpy(items[count].status, "Available");
+          strcpy(items[count].customer, "-");
+          count++;
+
+          printf("Item added (S.No. %d).\n", count);
+        }
+     }
+     else if (choice == 2)
+        {
+         if (count == 0)
+         {
+           printf("No items available in shop.\n");
+          }
+           else
+           {
+               printf("Enter S.No. (1 to %d): ", count);
+                scanf("%d", &sno);
+            if (sno < 1 || sno > count)
+             {
+             printf("Invalid S.No.!\n");
+                }
+              else if (strcmp(items[sno - 1].status,"Rented") == 0)
+                {
+                    printf("Item is already rented.\n");
+                 }
+              else
+                {
+                   printf("Enter customer name: ");
+                   scanf(" %[^\n]", items[sno - 1].customer);
+                   strcpy(items[sno - 1].status, "Rented");
+                   printf("Item rented to %s.\n",
+                   items[sno - 1].customer);
+
+                }
+           }
+        }
+           else if (choice == 3)
+            {
+             if (count == 0)
+             {
+                printf("No items recorded yet.\n");
+              }
+           else
+            {
+                printf("\n%-5s %-18s %-10s %-11s %-16s\n","S.No", "Item Name", "Rent/Day","Status", "Customer");
+                for (i = 0; i < count; i++)
+                    {
+                      printf("%-5d %-18s %-10.2f %-11s %-16s\n",i + 1, items[i].name,items[i].rentPerDay, items[i].status,items[i].customer);
+                    }
+            }
+            }
+            else if (choice == 4)
+                {
+                    printf("Exiting Rental Shop Tracker.\n");
+                    break;
+                 }
+                   else
+                   {
+                      printf("Invalid choice! Enter 1 to 4.\n");
+                  }
+          }
+
+}
+
+
+
+
