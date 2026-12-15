@@ -3,7 +3,6 @@
 
 #define MAX 100
 
-// Structure to store item details
 struct Item
 {
     char name[50];
@@ -15,7 +14,6 @@ struct Item
 struct Item items[MAX];
 int count = 0;
 
-// Function to add a new item
 void addItem()
 {
     if (count >= MAX)
@@ -39,7 +37,6 @@ void addItem()
     printf("Status: Available\n");
 }
 
-// Function to rent an item
 void rentItem()
 {
     int sno;
@@ -72,7 +69,6 @@ void rentItem()
     }
 }
 
-// Function to view all items
 void viewItems()
 {
     int i;
@@ -105,7 +101,6 @@ void viewItems()
     }
 }
 
-// Main function
 int main()
 {
     int choice;
